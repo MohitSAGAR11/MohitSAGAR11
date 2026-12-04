@@ -91,7 +91,8 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
   <summary><b>All upstream pull requests</b> — refreshed daily by GitHub Actions</summary>
 
 <!-- OSS-LIST:START -->
-- **[internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)** — 15 merged · 3 in review
+- **[internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)** — 15 merged · 4 in review
+  - `in review` [#14881](https://github.com/internetarchive/openlibrary/pull/14881) Link i18n pages to their other language versions with hreflang
   - `merged` [#14594](https://github.com/internetarchive/openlibrary/pull/14594) Drop the unused use_repr argument from the Paginate macro
   - `merged` [#14568](https://github.com/internetarchive/openlibrary/pull/14568) Render PageList from Jinja, and drop its unreachable use_repr branch
   - `merged` [#14563](https://github.com/internetarchive/openlibrary/pull/14563) Escape the iframe macro's attributes, and render it from Jinja
