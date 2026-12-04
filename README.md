@@ -276,11 +276,11 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
   <summary><b>Recent activity</b> — refreshed daily by GitHub Actions</summary>
 
 <!-- ACTIVITY:START -->
+- `2026-12-03` — opened issue [#14882](https://github.com/internetarchive/openlibrary/issues/14882) in [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)
+- `2026-12-03` — opened issue [#14883](https://github.com/internetarchive/openlibrary/issues/14883) in [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)
+- `2026-12-03` — opened PR [#14881](https://github.com/internetarchive/openlibrary/pull/14881) in [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)
 - `2026-11-23` — created branch `fix-bundle-main-file-references` in [MohitSAGAR11/json-schema](https://github.com/MohitSAGAR11/json-schema)
 - `2026-11-23` — created branch `fix-unparsable-uris` in [MohitSAGAR11/json-schema](https://github.com/MohitSAGAR11/json-schema)
-- `2026-11-23` — created branch `fix-basic-copies-explain-failure` in [MohitSAGAR11/json-schema](https://github.com/MohitSAGAR11/json-schema)
-- `2026-11-24` — merged PR [#14559](https://github.com/internetarchive/openlibrary/pull/14559) in [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)
-- `2026-11-23` — merged PR [#14562](https://github.com/internetarchive/openlibrary/pull/14562) in [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)
 <!-- ACTIVITY:END -->
 
 </details>
