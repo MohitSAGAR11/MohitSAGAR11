@@ -111,7 +111,7 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
   - `merged` [#13750](https://github.com/internetarchive/openlibrary/pull/13750) Document the button-order convention
   - `merged` [#13718](https://github.com/internetarchive/openlibrary/pull/13718) Status page: four small UI/UX improvements
   - `merged` [#13671](https://github.com/internetarchive/openlibrary/pull/13671) refactor: replace the My Book Notes modal with ol-dialog
-- **[hyperjump-io/json-schema](https://github.com/hyperjump-io/json-schema)** — 2 merged · 9 in review
+- **[hyperjump-io/json-schema](https://github.com/hyperjump-io/json-schema)** — 4 merged · 7 in review
   - `in review` [#178](https://github.com/hyperjump-io/json-schema/pull/178) Report a failing keyword in BASIC when its subschemas didn't say why
   - `in review` [#176](https://github.com/hyperjump-io/json-schema/pull/176) Find the keyword that applies a reference schema in keywordApplying
   - `in review` [#174](https://github.com/hyperjump-io/json-schema/pull/174) Read lint directives next to $ref in draft-04 through draft-07
@@ -119,8 +119,8 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
   - `in review` [#169](https://github.com/hyperjump-io/json-schema/pull/169) Throw when a file bundle's 'id' would break its references
   - `in review` [#167](https://github.com/hyperjump-io/json-schema/pull/167) Report identifiers that can't be parsed as a URL
   - `in review` [#164](https://github.com/hyperjump-io/json-schema/pull/164) Look up keywords by name with Object.hasOwn
-  - `in review` [#162](https://github.com/hyperjump-io/json-schema/pull/162) Throw when registering over a schema with a different $id
-  - `in review` [#161](https://github.com/hyperjump-io/json-schema/pull/161) Percent-encode "#" in URI fragments
+  - `merged` [#162](https://github.com/hyperjump-io/json-schema/pull/162) Throw when registering over a schema with a different $id
+  - `merged` [#161](https://github.com/hyperjump-io/json-schema/pull/161) Percent-encode "#" in URI fragments
   - `merged` [#140](https://github.com/hyperjump-io/json-schema/pull/140) Fix multipleOf for small divisors and large values
   - `merged` [#134](https://github.com/hyperjump-io/json-schema/pull/134) Reject an invalid schema every time it's validated
 - **[hyperjump-io/json-schema-errors](https://github.com/hyperjump-io/json-schema-errors)** — 2 merged
