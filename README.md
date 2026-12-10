@@ -277,11 +277,11 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
   <summary><b>Recent activity</b> — refreshed daily by GitHub Actions</summary>
 
 <!-- ACTIVITY:START -->
+- `2026-12-10` — merged PR [#1262](https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1262) in [json-schema-org/JSON-Schema-Test-Suite](https://github.com/json-schema-org/JSON-Schema-Test-Suite)
 - `2026-12-07` — created branch `main` in [MohitSAGAR11/GenAI_Assignments](https://github.com/MohitSAGAR11/GenAI_Assignments)
 - `2026-12-07` — merged PR [#162](https://github.com/hyperjump-io/json-schema/pull/162) in [hyperjump-io/json-schema](https://github.com/hyperjump-io/json-schema)
 - `2026-12-07` — merged PR [#161](https://github.com/hyperjump-io/json-schema/pull/161) in [hyperjump-io/json-schema](https://github.com/hyperjump-io/json-schema)
 - `2026-12-03` — opened issue [#14882](https://github.com/internetarchive/openlibrary/issues/14882) in [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)
-- `2026-12-03` — opened issue [#14883](https://github.com/internetarchive/openlibrary/issues/14883) in [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary)
 <!-- ACTIVITY:END -->
 
 </details>
