@@ -76,7 +76,7 @@ function svg(theme) {
     ${arrowMarker(theme)}
   </defs>
 
-  ${promptLine(theme, 'prism review owner/repo#123', 'TypeScript · GitHub Action · OpenRouter', WIDTH)}
+  ${promptLine(theme, 'prism-reviewer review owner/repo#123', 'TypeScript · App · Action · CLI', WIDTH)}
 
   ${arrows(theme, STAGES, CY)}
   <path d="M${post},${ROW_Y - 6} V${LOOP_Y} H${diff} V${ROW_Y - 6}" fill="none" stroke="${theme.edge}" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#head)"/>

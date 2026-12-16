@@ -7,8 +7,8 @@
     </marker>
   </defs>
 
-  <text x="40" y="32" font-size="14"><tspan fill="#B4690E" font-weight="700">$</tspan><tspan fill="#1F2328" dx="8">prism review owner/repo#123</tspan></text>
-  <text x="860" y="32" font-size="11" fill="#59636E" text-anchor="end">TypeScript · GitHub Action · OpenRouter</text>
+  <text x="40" y="32" font-size="14"><tspan fill="#B4690E" font-weight="700">$</tspan><tspan fill="#1F2328" dx="8">prism-reviewer review owner/repo#123</tspan></text>
+  <text x="860" y="32" font-size="11" fill="#59636E" text-anchor="end">TypeScript · App · Action · CLI</text>
 
   <line x1="189" y1="103" x2="203" y2="103" stroke="#D0D7DE" stroke-width="1.5" marker-end="url(#head)"/>
   <line x1="358" y1="103" x2="372" y2="103" stroke="#D0D7DE" stroke-width="1.5" marker-end="url(#head)"/>

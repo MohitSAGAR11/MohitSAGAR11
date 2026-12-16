@@ -111,14 +111,14 @@ REPOS = (
         "https://github.com/MohitSAGAR11/Notebook-LM", "https://rag-notebook-lm.netlify.app/",
     ),
     Repo(
-        "prism", "PRism", "AI code review · GitHub Action",
-        "A precision-first AI code reviewer, run as a GitHub Action or CLI. One model proposes "
-        "defects, a second tries to refute each, and only survivors are posted inline. PR code "
-        "is treated as untrusted and never executed.",
-        ("TypeScript", "GitHub Actions", "OpenRouter", "Octokit", "Zod", "Vitest"),
+        "prism", "PRism", "AI code review · App, Action, CLI",
+        "A precision-first AI code reviewer: a GitHub App, an Action or a CLI. One model proposes "
+        "defects, a second tries to refute each, and only survivors are posted inline. Bring your "
+        "own API key and any OpenAI-compatible model.",
+        ("TypeScript", "GitHub App", "Hono", "React", "MongoDB", "Vitest"),
         "~/prism",
-        ("on: pull_request", "propose → refute → gate", "PR head code never executed",
-         "field test: 3/3 on the right line", "✓ 156 Vitest tests"),
+        ("$ prism-reviewer review", "propose → refute → gate", "PR head code never executed",
+         "field test: 3/3 on the right line", "✓ 405 Vitest tests"),
         "https://github.com/MohitSAGAR11/PRism", "https://prism-demo-0cud.onrender.com",
     ),
     Repo(

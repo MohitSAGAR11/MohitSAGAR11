@@ -154,7 +154,7 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
 </p>
 
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/PRism"><img width="100%" alt="PRism — AI code review, GitHub Action. One model proposes defects, a second tries to refute each, and only survivors are posted inline. TypeScript, GitHub Actions, OpenRouter, Octokit, Zod, Vitest. 156 Vitest tests." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-prism.svg?v=cards"></a><br>
+  <a href="https://github.com/MohitSAGAR11/PRism"><img width="100%" alt="PRism — AI code review as a GitHub App, Action or CLI. One model proposes defects, a second tries to refute each, and only survivors are posted inline. Bring your own API key and any OpenAI-compatible model. TypeScript, GitHub App, Hono, React, MongoDB, Vitest. 405 Vitest tests." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-prism.svg?v=cards2"></a><br>
   <sub><a href="https://prism-demo-0cud.onrender.com">Live demo ↗</a></sub>
 </p>
 
