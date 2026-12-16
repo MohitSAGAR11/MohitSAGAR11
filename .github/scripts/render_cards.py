@@ -102,12 +102,12 @@ class Repo:
 REPOS = (
     Repo(
         "notebook-lm", "Notebook-LM", "RAG pipeline · chat with your files",
-        "Upload a document and chat with it. Each question is expanded into three, searched in "
-        "parallel, reranked by an LLM, and answered only from the top five chunks.",
-        ("JavaScript", "LangChain", "Pinecone", "RAG", "Embeddings"),
+        "Ask a document anything, then check the answer. Each question is searched three ways, "
+        "reranked by an LLM and answered only from the top five passages, which you can open.",
+        ("JavaScript", "React", "Express", "Pinecone", "RAG", "Embeddings"),
         "~/notebook-lm",
-        ("upload → chunk 800 / overlap 150", "embed all-MiniLM-L6-v2 → Pinecone",
-         "1 question → 3 queries", "top 5 each → LLM rerank", "✓ answers from the top 5 chunks"),
+        ("upload → chunk 800 / overlap 150", "embed locally, MiniLM → Pinecone",
+         "1 question → 3 queries", "top 5 each → LLM rerank", "✓ every answer shows its sources"),
         "https://github.com/MohitSAGAR11/Notebook-LM", "https://rag-notebook-lm.netlify.app/",
     ),
     Repo(

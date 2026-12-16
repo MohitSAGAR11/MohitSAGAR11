@@ -149,7 +149,7 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
 <!-- Repo cards, rendered by .github/scripts/render_cards.py — edit REPOS there.
      The card links to the repo; the line under it is the live demo. -->
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/Notebook-LM"><img width="100%" alt="Notebook-LM — RAG pipeline, chat with your files. Each question is expanded into three, searched in parallel, reranked by an LLM, and answered only from the top five chunks. JavaScript, LangChain, Pinecone, RAG, embeddings." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-notebook-lm.svg?v=cards"></a><br>
+  <a href="https://github.com/MohitSAGAR11/Notebook-LM"><img width="100%" alt="Notebook-LM — RAG pipeline, chat with your files. Ask a document anything, then check the answer. Each question is searched three ways, reranked by an LLM and answered only from the top five passages, which you can open. JavaScript, React, Express, Pinecone, RAG, embeddings." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-notebook-lm.svg?v=cards2"></a><br>
   <sub><a href="https://rag-notebook-lm.netlify.app/">Live demo ↗</a></sub>
 </p>
 
@@ -210,9 +210,9 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
       <img width="900" alt="Redis · Kafka · PostgreSQL — typeahead-system: consistent-hashing cache, async writes, Docker" src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/typeahead-system-dark.svg?v=amber">
     </picture></a><br>
   <a href="https://github.com/MohitSAGAR11/Notebook-LM"><picture>
-      <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/notebook-lm-dark.svg?v=amber">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/notebook-lm-light.svg?v=amber">
-      <img width="900" alt="RAG · LangChain · Pinecone — Notebook-LM: query expansion, LLM rerank, grounded answers" src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/notebook-lm-dark.svg?v=amber">
+      <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/notebook-lm-dark.svg?v=2">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/notebook-lm-light.svg?v=2">
+      <img width="900" alt="RAG · embeddings · Pinecone — Notebook-LM: query expansion, LLM rerank, cited answers" src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/notebook-lm-dark.svg?v=2">
     </picture></a><br>
   <a href="https://github.com/MohitSAGAR11/Hierarchical-Navigable-Small-World-HSNW-"><picture>
       <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/assets/stack/hnsw-dark.svg?v=amber">
@@ -241,7 +241,7 @@ Backend engineer who reads the spec before trusting the library. I build **APIs*
   </picture>
 </p>
 
-<sub>Java · concurrency · design patterns · Spring Boot · MongoDB · JWT · Go · TypeScript · GitHub Actions · Redis · Kafka · PostgreSQL · RAG · LangChain · Pinecone · Python · vector search · Playwright · LLM agents · Kubernetes · Helm · Argo CD · Prometheus · Terraform · AWS</sub>
+<sub>Java · concurrency · design patterns · Spring Boot · MongoDB · JWT · Go · TypeScript · GitHub Actions · Redis · Kafka · PostgreSQL · RAG · embeddings · Pinecone · Python · vector search · Playwright · LLM agents · Kubernetes · Helm · Argo CD · Prometheus · Terraform · AWS</sub>
 <!-- STACK:END -->
 
 <br>

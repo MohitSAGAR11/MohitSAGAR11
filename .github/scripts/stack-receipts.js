@@ -17,6 +17,8 @@ const OUT_DIR = 'assets/stack';
 const RAW = `https://raw.githubusercontent.com/${USER}/${USER}/main/${OUT_DIR}`;
 // Bump when restyling: browsers and GitHub's image proxy cache these URLs.
 const BUST = 'v=amber';
+// Rows whose image changed since then.
+const ROW_BUST = { 'notebook-lm': 'v=2' };
 const REPO = (name) => `https://github.com/${USER}/${name}`;
 
 const RECEIPTS = [
@@ -26,7 +28,7 @@ const RECEIPTS = [
   { tech: 'Go', note: 'HTTP/1.1 server from raw TCP, no net/http', label: 'http11-calculator', url: REPO('http11-calculator') },
   { tech: 'TypeScript · GitHub Actions', note: 'AI reviewer that tries to refute itself', label: 'PRism', url: REPO('PRism') },
   { tech: 'Redis · Kafka · PostgreSQL', note: 'consistent-hashing cache, async writes, Docker', label: 'typeahead-system', url: REPO('typeahead-system') },
-  { tech: 'RAG · LangChain · Pinecone', note: 'query expansion, LLM rerank, grounded answers', label: 'Notebook-LM', url: REPO('Notebook-LM') },
+  { tech: 'RAG · embeddings · Pinecone', note: 'query expansion, LLM rerank, cited answers', label: 'Notebook-LM', url: REPO('Notebook-LM') },
   { tech: 'Python · vector search', note: 'HNSW worked out from first principles', label: 'HNSW', url: REPO('Hierarchical-Navigable-Small-World-HSNW-') },
   { tech: 'Playwright · LLM agents', note: 'browser agent that fills forms on its own', label: 'website-automation-agent', url: REPO('website-automation-agent') },
   { tech: 'Kubernetes · Helm · Argo CD · Prometheus', note: 'GitOps deploys and alert rules', label: 'devops/monitoring', url: `${REPO('devops-assignment')}/tree/main/Monitorting_Observability_GitOps` },
@@ -115,9 +117,9 @@ function footer(theme) {
 }
 
 const picture = (name, alt) => `<picture>
-    <source media="(prefers-color-scheme: dark)"  srcset="${RAW}/${name}-dark.svg?${BUST}">
-    <source media="(prefers-color-scheme: light)" srcset="${RAW}/${name}-light.svg?${BUST}">
-    <img width="900" alt="${escape(alt)}" src="${RAW}/${name}-dark.svg?${BUST}">
+    <source media="(prefers-color-scheme: dark)"  srcset="${RAW}/${name}-dark.svg?${ROW_BUST[name] || BUST}">
+    <source media="(prefers-color-scheme: light)" srcset="${RAW}/${name}-light.svg?${ROW_BUST[name] || BUST}">
+    <img width="900" alt="${escape(alt)}" src="${RAW}/${name}-dark.svg?${ROW_BUST[name] || BUST}">
   </picture>`;
 
 function readmeBlock() {
