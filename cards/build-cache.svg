@@ -24,10 +24,10 @@
 }
 @keyframes rise0{from{transform:translateY(44px)}}
 </style>
-<defs><clipPath id="rise0"><rect x="22" y="53.8" width="341.3" height="42.2"/></clipPath></defs>
+<defs><clipPath id="rise0"><rect x="22" y="53.8" width="345.3" height="42.2"/></clipPath></defs>
 <rect x=".5" y=".5" width="440" height="145" rx="14" fill="#0f0e0c" stroke="#2a2824" style="animation:fade 0.5s cubic-bezier(.16,1,.3,1) 0.16s both"/>
 <text class="fm" x="26.0" y="38.0" font-size="12.0" fill="#ffb000" letter-spacing="0.96" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.26s both">JAVA</text>
 <path d="M399,39 L413,25 M403.2,25 H413 V34.8" pathLength="1" fill="none" stroke="#ffb000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="animation:draw .6s cubic-bezier(.16,1,.3,1) 0.66s both"/>
-<g clip-path="url(#rise0)"><text class="fd" x="26.0" y="90.0" font-size="44.0" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.31s both">DISTRIBUTED</text><text class="fd" x="248.0" y="90.0" font-size="44.0" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.37s both">CACHE</text></g>
+<g clip-path="url(#rise0)"><text class="fd" x="26.0" y="90.0" font-size="44.0" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.31s both">DISTRIBUTED</text><text class="fd" x="251.9" y="90.0" font-size="44.0" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.37s both">CACHE</text></g>
 <text class="fb" x="26.0" y="119.0" font-size="16.0" fill="#8f897e" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.51s both">thread-safe, with pluggable parts</text>
 </svg>

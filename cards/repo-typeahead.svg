@@ -22,21 +22,21 @@
 .smil{display:none}
 .still{display:inline}
 }
-@keyframes rise0{from{transform:translateY(58px)}}
+@keyframes rise0{from{transform:translateY(57px)}}
 </style>
-<defs><clipPath id="rise0"><rect x="44" y="111.2" width="444.0" height="51.6"/></clipPath></defs>
+<defs><clipPath id="rise0"><rect x="44" y="111.4" width="444.0" height="51.1"/></clipPath></defs>
 <rect x=".5" y=".5" width="899" height="377" rx="14" fill="#0f0e0c" stroke="#2a2824" style="animation:fade 0.5s cubic-bezier(.16,1,.3,1) 0.0s both"/>
-<text class="fm" x="48.0" y="93.2" font-size="11.5" fill="#8f897e" letter-spacing="0.92" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.05s both">04 / DISTRIBUTED CACHE</text>
-<g clip-path="url(#rise0)"><text class="fd" x="48.0" y="156.8" font-size="57.7" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.12s both">SEARCH</text><text class="fd" x="227.3" y="156.8" font-size="57.7" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.18s both">TYPEAHEAD</text></g>
-<text class="fb" x="48.0" y="194.8" font-size="16.0" fill="#ece8df" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.35s both">Suggestions on every keystroke from a distributed cache, with</text>
-<text class="fb" x="48.0" y="219.8" font-size="16.0" fill="#ece8df" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.42s both">writes queued and batched. It is the system losing a node at</text>
-<text class="fb" x="48.0" y="244.8" font-size="16.0" fill="#ece8df" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.49s both">the top of this page.</text>
-<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.61s both"><rect x="48.0" y="268.79981464318814" width="84.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="57.0" y="286.3" font-size="11.0" fill="#8f897e">TypeScript</text></g>
-<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.66s both"><rect x="138.0" y="268.79981464318814" width="51.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="147.0" y="286.3" font-size="11.0" fill="#8f897e">Redis</text></g>
-<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.71s both"><rect x="195.0" y="268.79981464318814" width="51.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="204.0" y="286.3" font-size="11.0" fill="#8f897e">Kafka</text></g>
-<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.76s both"><rect x="252.0" y="268.79981464318814" width="84.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="261.0" y="286.3" font-size="11.0" fill="#8f897e">PostgreSQL</text></g>
-<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.81s both"><rect x="342.0" y="268.79981464318814" width="51.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="351.0" y="286.3" font-size="11.0" fill="#8f897e">Nginx</text></g>
-<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.86s both"><rect x="399.0" y="268.79981464318814" width="57.6" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="408.0" y="286.3" font-size="11.0" fill="#8f897e">Docker</text></g>
+<text class="fm" x="48.0" y="93.4" font-size="11.5" fill="#8f897e" letter-spacing="0.92" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.05s both">04 / DISTRIBUTED CACHE</text>
+<g clip-path="url(#rise0)"><text class="fd" x="48.0" y="156.6" font-size="57.0" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.12s both">SEARCH</text><text class="fd" x="230.3" y="156.6" font-size="57.0" fill="#ece8df" style="animation:rise0 1.0s cubic-bezier(.16,1,.3,1) 0.18s both">TYPEAHEAD</text></g>
+<text class="fb" x="48.0" y="194.6" font-size="16.0" fill="#ece8df" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.35s both">Suggestions on every keystroke from a distributed cache, with</text>
+<text class="fb" x="48.0" y="219.6" font-size="16.0" fill="#ece8df" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.42s both">writes queued and batched. It is the system losing a node at</text>
+<text class="fb" x="48.0" y="244.6" font-size="16.0" fill="#ece8df" style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.49s both">the top of this page.</text>
+<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.61s both"><rect x="48.0" y="268.56666230537746" width="84.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="57.0" y="286.1" font-size="11.0" fill="#8f897e">TypeScript</text></g>
+<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.66s both"><rect x="138.0" y="268.56666230537746" width="51.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="147.0" y="286.1" font-size="11.0" fill="#8f897e">Redis</text></g>
+<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.71s both"><rect x="195.0" y="268.56666230537746" width="51.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="204.0" y="286.1" font-size="11.0" fill="#8f897e">Kafka</text></g>
+<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.76s both"><rect x="252.0" y="268.56666230537746" width="84.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="261.0" y="286.1" font-size="11.0" fill="#8f897e">PostgreSQL</text></g>
+<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.81s both"><rect x="342.0" y="268.56666230537746" width="51.0" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="351.0" y="286.1" font-size="11.0" fill="#8f897e">Nginx</text></g>
+<g style="animation:up 0.7s cubic-bezier(.16,1,.3,1) 0.86s both"><rect x="399.0" y="268.56666230537746" width="57.6" height="26" rx="13.0" fill="none" stroke="#2a2824"/><text class="fm" x="408.0" y="286.1" font-size="11.0" fill="#8f897e">Docker</text></g>
 <g style="animation:up 0.9s cubic-bezier(.16,1,.3,1) 0.3s both"><rect x="524" y="32" width="344" height="314.0" rx="10" fill="#1a1916" stroke="#2a2824"/><text class="fm" x="544.0" y="59.0" font-size="10.5" fill="#8f897e" letter-spacing="0.84">ARCHITECTURE</text><line x1="524" y1="74.5" x2="868" y2="74.5" stroke="#2a2824"/></g>
 <line x1="549" y1="103.0" x2="549" y2="303.0" stroke="#ffb000" stroke-opacity=".5" pathLength="1" stroke-dasharray="1" style="animation:draw 1.4s cubic-bezier(.16,1,.3,1) 0.7s both"/>
 <circle class="a" cx="549" cy="103.0" r="5" fill="#ffb000" stroke="#1a1916" stroke-width="2" style="animation:pop 0.6s cubic-bezier(.16,1,.3,1) 0.7s both"/>

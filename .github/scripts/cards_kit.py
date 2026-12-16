@@ -34,7 +34,8 @@ WIDE = 900                          # full-width cards; tiles are 32.5% of it
 
 # ── Fonts: metrics for layout, pyftsubset for embedding ──────────────────────
 class Face:
-    def __init__(self, family: str, file: str, fallback: str):
+    def __init__(self, family: str, file: str, fallback: str, space: float | None = None):
+        """`space` overrides the width of a word space, in em, where words are placed one by one."""
         self.family = family
         self.path = SRC / "fonts" / file
         self.fallback = fallback
@@ -42,6 +43,7 @@ class Face:
         self.cmap = font.getBestCmap()
         self.advance = font["hmtx"].metrics
         self.upm = font["head"].unitsPerEm
+        self.space = space
         self.cap = font["OS/2"].sCapHeight / self.upm
 
     def width(self, text: str, size: float, track: float = 0.0) -> float:
@@ -50,7 +52,7 @@ class Face:
             glyph = self.cmap.get(ord(ch))
             if glyph is None:
                 sys.exit(f"{self.path.name} has no glyph for {ch!r} (U+{ord(ch):04X}) in {text!r}")
-            total += self.advance[glyph][0]
+            total += self.space * self.upm if ch == " " and self.space else self.advance[glyph][0]
         return total * size / self.upm + track * size * len(text)
 
     def fit(self, text: str, largest: float, room: float, track: float = 0.0) -> float:
@@ -69,7 +71,8 @@ class Face:
 
 
 FACES = {
-    "fd": Face("D", "Archivo-CondensedBlack.ttf", '"Arial Narrow",Impact,sans-serif'),
+    "fd": Face("D", "Archivo-CondensedBlack.ttf", '"Arial Narrow",Impact,sans-serif',
+               space=0.2),   # its own 0.11em space makes two words read as one
     "fb": Face("B", "Archivo-Regular.ttf", "system-ui,-apple-system,Segoe UI,sans-serif"),
     "fm": Face("M", "JetBrainsMono-Regular.ttf", "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"),
 }

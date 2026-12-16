@@ -101,7 +101,7 @@ class Build:
 
 BUILDS = (
     Build("http", "HTTP/1.1 server", "from raw TCP, without net/http", "Go"),
-    Build("hnsw", "HNSW vector search", "worked out from first principles", "Python"),
+    Build("hnsw", "HNSW", "worked out from first principles", "Python"),
     Build("cache", "Distributed cache", "thread-safe, with pluggable parts", "Java"),
     Build("limiter", "Rate limiter", "a proxy with swappable algorithms", "Java"),
 )
