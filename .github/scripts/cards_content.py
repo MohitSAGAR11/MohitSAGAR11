@@ -1,0 +1,125 @@
+"""What the profile cards say. Copied from the portfolio: src/content/{site,projects,skills}.ts
+in MohitSAGAR11.github.io. Change the words there first, then here.
+Link targets are in README.md."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from cards_kit import AMBER, BONE, DIM
+
+NAME = "Mohit Sagar"
+ROLE = "Backend & AI Engineer"
+STATUS = "Open to backend & AI internships"
+HEADLINE = (("Backends", BONE), ("that hold up.", BONE), ("AI that", DIM), ("checks itself.", AMBER))
+
+
+@dataclass(frozen=True)
+class Link:
+    slug: str
+    kind: str
+    title: str
+    value: str
+
+
+LINKS = (
+    Link("site", "Website", "Portfolio", "mohitsagar11.github.io"),
+    Link("linkedin", "Network", "LinkedIn", "in/mohitsagar11"),
+    Link("email", "Mail", "Email", "mohitsagar378@gmail.com"),
+)
+
+
+@dataclass(frozen=True)
+class Project:
+    slug: str
+    title: str
+    kicker: str
+    summary: str
+    tags: tuple[str, ...]
+    stages: tuple[tuple[str, str], ...]   # (name, note), in the order work moves through them
+
+
+PROJECTS = (
+    Project(
+        "notebook-lm", "Notebook LM", "Answers with their sources",
+        "Ask a document questions and check every answer. Each reply lists the passages it used, "
+        "and each passage opens in full.",
+        ("Node.js", "Express", "Pinecone", "MiniLM", "OpenRouter", "React"),
+        (("Upload", "PDF text extracted page by page"),
+         ("Chunk and embed", "MiniLM runs locally, 384 dimensions"),
+         ("Pinecone", "one namespace per document"),
+         ("Search three ways", "the question plus two rephrasings"),
+         ("Rerank", "one model call scores every candidate"),
+         ("Answer", "temperature 0.1, only from those passages")),
+    ),
+    Project(
+        "prism", "PRism", "Code review that argues with itself",
+        "An AI code reviewer that argues with itself. One model proposes defects, a second tries to "
+        "refute each one, and only the survivors are posted. Pull request code is never executed.",
+        ("TypeScript", "GitHub App", "Hono", "MongoDB", "Zod", "Vitest"),
+        (("Trigger", "GitHub App, GitHub Action or CLI"),
+         ("Diff", "read as untrusted text, never run"),
+         ("Model one", "proposes defects, each with a failing input"),
+         ("Model two", "tries to refute every one"),
+         ("Filters", "severity, confidence, already posted"),
+         ("Comment", "inline on the line, or in the summary")),
+    ),
+    Project(
+        "recruitai", "RecruitAI", "CV screening with reasons",
+        "Screens a pile of CVs against one job. It scores and ranks every candidate with reasons, "
+        "questions its own shortlist, then writes the interview.",
+        ("Node.js", "Express", "PostgreSQL", "Server-Sent Events", "JWT", "React"),
+        (("Job and CVs", "pasted text, PDF or DOCX"),
+         ("Parse", "fast models turn them into profiles"),
+         ("Score", "eight at a time, streamed with SSE"),
+         ("Check the shortlist", "a separate pass over the ranking"),
+         ("Model gateway", "Groq, Cerebras, Gemini, OpenRouter: next one if one fails"),
+         ("PostgreSQL", "saved sessions behind JWT login")),
+    ),
+    Project(
+        "typeahead", "Search Typeahead", "Distributed cache",
+        "Suggestions on every keystroke from a distributed cache, with writes queued and batched. "
+        "It is the system losing a node at the top of this page.",
+        ("TypeScript", "Redis", "Kafka", "PostgreSQL", "Nginx", "Docker"),
+        (("Nginx", "sends reads and writes to separate services"),
+         ("Hash ring", "450 points pick the cache node"),
+         ("Redis", "returns a hit, kept for five minutes"),
+         ("PostgreSQL", "answers a miss and refills the cache"),
+         ("Kafka", "queues every search"),
+         ("Batch writer", "one upsert per 100 queries or 10 seconds")),
+    ),
+)
+
+
+@dataclass(frozen=True)
+class Build:
+    slug: str
+    title: str
+    note: str
+    language: str
+
+
+BUILDS = (
+    Build("http", "HTTP/1.1 server", "from raw TCP, without net/http", "Go"),
+    Build("hnsw", "HNSW vector search", "worked out from first principles", "Python"),
+    Build("cache", "Distributed cache", "thread-safe, with pluggable parts", "Java"),
+    Build("limiter", "Rate limiter", "a proxy with swappable algorithms", "Java"),
+)
+
+# Group → (skill, where it was used).
+SKILLS = (
+    ("Backend", (
+        ("Node.js", "RecruitAI, PRism"), ("Express", "Notebook LM, RecruitAI"),
+        ("PostgreSQL", "RecruitAI, Typeahead"), ("Redis", "Typeahead"), ("Kafka", "Typeahead"),
+        ("MongoDB", "PRism"), ("Server-Sent Events", "RecruitAI"))),
+    ("AI", (
+        ("RAG", "Notebook LM"), ("Embeddings", "Notebook LM"), ("Pinecone", "Notebook LM"),
+        ("Model cross-checks", "PRism"), ("Structured output", "PRism"),
+        ("Model fallback", "RecruitAI"), ("Tool-calling agents", "CodeFang"))),
+    ("Infrastructure", (
+        ("Docker", "Typeahead, PRism"), ("Nginx", "Typeahead"), ("GitHub Actions", "PRism"),
+        ("Vitest", "PRism"), ("Firebase", "Xperience Gaming"))),
+    ("Languages", (
+        ("TypeScript", "PRism, Typeahead"), ("JavaScript", "Notebook LM, RecruitAI"),
+        ("SQL", "Typeahead"), ("Python", "HNSW"), ("Go", "HTTP server"), ("Java", "Rate limiter"))),
+)

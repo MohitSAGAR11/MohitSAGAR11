@@ -19,7 +19,6 @@
 *{animation:none!important}
 .smil{display:none}
 .still{display:inline}
-.typed{clip-path:none!important}
 }
 
 </style>

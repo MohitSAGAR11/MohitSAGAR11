@@ -10,320 +10,37 @@ stack as the README lays it out (STATIC=1 is the one to screenshot).
 GitHub shows these through <img>, which allows no scripts and no external requests. So
 every card is self-contained: one inline <style> block of CSS keyframes, a few SMIL
 <animate> elements, and its fonts subset with pyftsubset to the glyphs it uses and
-embedded as base64 WOFF. Each card's delays continue from the one above it, so the page
-plays top to bottom on load. Under prefers-reduced-motion every animation is switched off
+embedded as base64 WOFF. The cards on the first screen play top to bottom on load. The ones
+below it start at once: browsers hold an off-screen image's clock until it is scrolled into
+view, so a longer delay there would show an empty card. Under prefers-reduced-motion every animation is switched off
 and the card shows its final frame.
 
 Colours and type follow mohitsagar11.github.io (see DESIGN.md in that repo): warm black,
 bone text, one terminal-amber accent; Archivo Black at 62% width for display, Archivo
-for body, JetBrains Mono for labels. Font sources and the portrait live in .github/cards/.
+for body, JetBrains Mono for labels. Font sources live in .github/cards/.
 
-Contribution data comes from data/contributions.json, written daily by
-.github/scripts/contribution-scan.js. Only dependency: fonttools.
+The words are in cards_content.py, the hero's ring in cards_ring.py, and the palette, fonts
+and Card class in cards_kit.py. Contribution data comes from data/contributions.json,
+written daily by .github/scripts/contribution-scan.js. Only dependency: fonttools.
 """
 
 from __future__ import annotations
 
-import base64
-import html
 import json
-import os
 import random
 import sys
-import tempfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from fontTools import subset
-from fontTools.ttLib import TTFont
+from cards_content import BUILDS, HEADLINE, LINKS, NAME, PROJECTS, ROLE, SKILLS, STATUS, Build, Link, Project
+from cards_kit import (AMBER, BODY, BONE, CANVAS, DIM, DISPLAY, EXPO, LINE, MONO, MUTED, PAD, ROOT, STATIC, SURFACE,
+                       TRACK, WIDE, Card, Face, esc, mix, rise_words)
+from cards_ring import Square, draw_ring
 
-ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / ".github" / "cards"
 DATA_FILE = ROOT / "data" / "contributions.json"
-STATIC = os.environ.get("STATIC") == "1"
 OUT = ROOT / ("cards-static" if STATIC else "cards")
-
-# ── Palette: src/app/globals.css on the website ──────────────────────────────
-CANVAS = "#0f0e0c"
-SURFACE = "#1a1916"
-LINE = "#2a2824"
-BONE = "#ece8df"
-MUTED = "#8f897e"
-AMBER = "#ffb000"
-MERGED = "#7ee787"
-
-EXPO = "cubic-bezier(.16,1,.3,1)"   # GSAP expo.out, the site's reveal ease
-PAD = 48
-WIDE = 900                          # full-width cards; tiles are 32.5% of it
 MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
-
-# ── Content ──────────────────────────────────────────────────────────────────
-SITE = "https://mohitsagar11.github.io/"
-PROFILE = {
-    "name": "Mohit Sagar",
-    "label": "Backend & AI engineer — Bangalore, India",
-    "line": (("I find the bug,", BONE), ("file it,", MUTED), ("fix it.", AMBER)),
-    "status": "Open to backend & AI internships",
-    "portrait": SRC / "portrait.jpg",   # delete the file (or set None) to drop it
-}
-
-
-@dataclass(frozen=True)
-class Link:
-    slug: str
-    kind: str
-    title: str
-    value: str
-    href: str
-
-
-LINKS = (
-    Link("site", "Website", "Portfolio", "mohitsagar11.github.io", SITE),
-    Link("linkedin", "Network", "LinkedIn", "in/mohit-sagar-066834328",
-         "https://www.linkedin.com/in/mohit-sagar-066834328/"),
-    Link("email", "Mail", "Email", "mohitsagar378@gmail.com", "mailto:mohitsagar378@gmail.com"),
-)
-
-
-@dataclass(frozen=True)
-class Repo:
-    slug: str
-    name: str
-    kicker: str
-    summary: str
-    tags: tuple[str, ...]
-    shell: str
-    preview: tuple[str, ...]
-    href: str
-    live: str | None = None
-
-
-REPOS = (
-    Repo(
-        "notebook-lm", "Notebook-LM", "RAG pipeline · chat with your files",
-        "Ask a document anything, then check the answer. Each question is searched three ways, "
-        "reranked by an LLM and answered only from the top five passages, which you can open.",
-        ("JavaScript", "React", "Express", "Pinecone", "RAG", "Embeddings"),
-        "~/notebook-lm",
-        ("upload → chunk 800 / overlap 150", "embed locally, MiniLM → Pinecone",
-         "1 question → 3 queries", "top 5 each → LLM rerank", "✓ every answer shows its sources"),
-        "https://github.com/MohitSAGAR11/Notebook-LM", "https://rag-notebook-lm.netlify.app/",
-    ),
-    Repo(
-        "prism", "PRism", "AI code review · App, Action, CLI",
-        "A precision-first AI code reviewer: a GitHub App, an Action or a CLI. One model proposes "
-        "defects, a second tries to refute each, and only survivors are posted inline. Bring your "
-        "own API key and any OpenAI-compatible model.",
-        ("TypeScript", "GitHub App", "Hono", "React", "MongoDB", "Vitest"),
-        "~/prism",
-        ("$ prism-reviewer review", "propose → refute → gate", "PR head code never executed",
-         "field test: 3/3 on the right line", "✓ 405 Vitest tests"),
-        "https://github.com/MohitSAGAR11/PRism", "https://prism-demo-0cud.onrender.com",
-    ),
-    Repo(
-        "codefang", "CodeFang", "Coding agent · terminal",
-        "A terminal coding agent that can't touch the disk without consent. Edits are staged in "
-        "memory, and you approve them from a unified diff in the terminal or over Telegram. Every "
-        "path is jailed to the workspace, with .env, .git and node_modules blocked.",
-        ("TypeScript", "Bun", "Vercel AI SDK", "Telegraf", "Zod"),
-        "~/codefang",
-        ("$ codefang", "edits staged in memory, not on disk", "review the unified diff",
-         "? approve changes (y/N)", "✓ 163 Bun tests"),
-        "https://github.com/MohitSAGAR11/CodeFang", "https://codefang-playground.onrender.com",
-    ),
-    Repo(
-        "recruitor-ai", "Recruitor-AI", "AI screening · full stack",
-        "An end-to-end AI screening pipeline: paste a job description, upload up to 50 CVs, and "
-        "watch candidates scored across five dimensions and ranked live. It audits the shortlist "
-        "for bias and writes 12 tailored interview questions per candidate.",
-        ("JavaScript", "Node.js", "Express", "React", "PostgreSQL", "SSE"),
-        "~/recruitor-ai",
-        ("POST /api/jd/parse", "50 CVs → pdf-parse + mammoth", "score × 5 dimensions → SSE stream",
-         "bias audit on the shortlist", "✓ 12 interview questions each"),
-        "https://github.com/MohitSAGAR11/Recruitor-AI", "https://frontend-rho-teal-32.vercel.app",
-    ),
-)
-
-# Seconds after load at which each card starts, in page order. The repo cards sit
-# further down the README (Build Spotlight), so they come last.
-START = {
-    "hero": 0.0,
-    "link-site": 0.55, "link-linkedin": 0.67, "link-email": 0.79,
-    "monthly": 1.05,
-    "graph": 1.7,
-    "repo-notebook-lm": 2.5, "repo-prism": 2.85, "repo-codefang": 3.2, "repo-recruitor-ai": 3.55,
-}
-
-
-# ── Fonts: metrics for layout, pyftsubset for embedding ──────────────────────
-class Face:
-    def __init__(self, family: str, file: str, fallback: str):
-        self.family = family
-        self.path = SRC / "fonts" / file
-        self.fallback = fallback
-        font = TTFont(self.path)
-        self.cmap = font.getBestCmap()
-        self.advance = font["hmtx"].metrics
-        self.upm = font["head"].unitsPerEm
-        self.cap = font["OS/2"].sCapHeight / self.upm
-
-    def width(self, text: str, size: float, track: float = 0.0) -> float:
-        total = 0
-        for ch in text:
-            glyph = self.cmap.get(ord(ch))
-            if glyph is None:
-                sys.exit(f"{self.path.name} has no glyph for {ch!r} (U+{ord(ch):04X}) in {text!r}")
-            total += self.advance[glyph][0]
-        return total * size / self.upm + track * size * len(text)
-
-    def fit(self, text: str, largest: float, room: float, track: float = 0.0) -> float:
-        """Largest size up to `largest` at which `text` fits in `room` px."""
-        return min(largest, room / self.width(text, 1, track))
-
-    def woff_base64(self, chars: set[str]) -> str:
-        with tempfile.TemporaryDirectory() as tmp:
-            text_file = Path(tmp) / "chars.txt"
-            text_file.write_text("".join(sorted(chars)), encoding="utf-8")
-            out = Path(tmp) / "font.woff"
-            # Same arguments as the pyftsubset command line; this is its entry point.
-            subset.main([str(self.path), f"--text-file={text_file}", "--flavor=woff",
-                         "--layout-features=kern", "--no-hinting", f"--output-file={out}"])
-            return base64.b64encode(out.read_bytes()).decode("ascii")
-
-
-FACES = {
-    "fd": Face("D", "Archivo-CondensedBlack.ttf", '"Arial Narrow",Impact,sans-serif'),
-    "fb": Face("B", "Archivo-Regular.ttf", "system-ui,-apple-system,Segoe UI,sans-serif"),
-    "fm": Face("M", "JetBrainsMono-Regular.ttf", "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"),
-    "fs": Face("S", "JetBrainsMono-SemiBold.ttf", "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"),
-}
-DISPLAY, BODY, MONO = FACES["fd"], FACES["fb"], FACES["fm"]
-TRACK = 0.08   # the site's .label letter-spacing
-
-
-def esc(text: str) -> str:
-    return html.escape(text, quote=True)
-
-
-def mix(hex_a: str, hex_b: str, amount: float) -> str:
-    """`amount` of colour a laid over colour b, as a solid hex."""
-    a = [int(hex_a[i:i + 2], 16) for i in (1, 3, 5)]
-    b = [int(hex_b[i:i + 2], 16) for i in (1, 3, 5)]
-    return "#" + "".join(f"{round(x * amount + y * (1 - amount)):02x}" for x, y in zip(a, b))
-
-
-# ── Card: collects markup, the glyphs each font needs, and the keyframes ─────
-BASE_CSS = """
-.a{transform-box:fill-box;transform-origin:50% 50%}
-.ab{transform-box:fill-box;transform-origin:50% 100%}
-@keyframes up{from{opacity:0;transform:translateY(10px)}}
-@keyframes fade{from{opacity:0}}
-@keyframes grow{from{transform:scaleY(0)}}
-@keyframes pop{from{opacity:0;transform:scale(.2)}}
-@keyframes draw{from{stroke-dashoffset:1}}
-@keyframes twinkle{50%{opacity:.06}}
-.still{display:none}
-@media (prefers-reduced-motion:reduce){
-*{animation:none!important}
-.smil{display:none}
-.still{display:inline}
-.typed{clip-path:none!important}
-}"""
-
-
-@dataclass
-class Card:
-    slug: str
-    width: float
-    height: float
-    alt: str
-    parts: list[str] = field(default_factory=list)
-    defs: list[str] = field(default_factory=list)
-    css: list[str] = field(default_factory=list)
-    glyphs: dict[str, set[str]] = field(default_factory=dict)
-
-    @property
-    def start(self) -> float:
-        return START[self.slug]
-
-    def add(self, *markup: str) -> None:
-        self.parts.extend(markup)
-
-    def at(self, offset: float) -> float:
-        return round(self.start + offset, 3)
-
-    def mv(self, name: str, offset: float, dur: float = 0.9, ease: str = EXPO) -> str:
-        """Inline animation, `offset` seconds after this card starts. Nothing when STATIC."""
-        if STATIC:
-            return ""
-        return f' style="animation:{name} {dur}s {ease} {self.at(offset)}s both"'
-
-    def keyframes(self, rule: str) -> None:
-        if not STATIC:
-            self.css.append(rule)
-
-    def text(self, x: float, y: float, s: str, font: str, size: float, fill: str, *,
-             anchor: str = "start", track: float = 0.0, cls: str = "", attrs: str = "") -> str:
-        self.glyphs.setdefault(font, set()).update(s)
-        spacing = f' letter-spacing="{track * size:.2f}"' if track else ""
-        align = "" if anchor == "start" else f' text-anchor="{anchor}"'
-        classes = f"{font} {cls}".strip()
-        return (f'<text class="{classes}" x="{x:.1f}" y="{y:.1f}" font-size="{size:.1f}" '
-                f'fill="{fill}"{spacing}{align}{attrs}>{esc(s)}</text>')
-
-    def label(self, x: float, y: float, s: str, *, size: float = 11.5, fill: str = MUTED,
-              anchor: str = "start", attrs: str = "") -> str:
-        """Mono uppercase label, the site's .label style."""
-        return self.text(x, y, s.upper(), "fm", size, fill, anchor=anchor, track=TRACK, attrs=attrs)
-
-    def frame(self) -> None:
-        self.add(f'<rect x=".5" y=".5" width="{self.width - 1}" height="{self.height - 1}" rx="14" '
-                 f'fill="{CANVAS}" stroke="{LINE}"{self.mv("fade", 0, 0.5)}/>')
-
-    def font_css(self) -> str:
-        rules = []
-        for key, chars in sorted(self.glyphs.items()):
-            face = FACES[key]
-            rules.append(f'@font-face{{font-family:{face.family};'
-                         f'src:url(data:font/woff;base64,{face.woff_base64(chars)}) format("woff")}}')
-            rules.append(f".{key}{{font-family:{face.family},{face.fallback}}}")
-        return "\n".join(rules)
-
-    def render(self) -> str:
-        motion = "" if STATIC else BASE_CSS + "\n" + "\n".join(self.css)
-        defs = f"<defs>{''.join(self.defs)}</defs>" if self.defs else ""
-        body = "\n".join(self.parts)
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
-                f'width="{self.width}" height="{self.height}" role="img" aria-label="{esc(self.alt)}">\n'
-                f"<title>{esc(self.alt)}</title>\n<style>\n{self.font_css()}\n{motion}\n</style>\n"
-                f"{defs}\n{body}\n</svg>\n")
-
-
-def rise_words(card: Card, words: list[tuple[str, str]], x: float, base: float, size: float,
-               offset: float, step: float = 0.06) -> float:
-    """Display words that slide up out of a mask, the site's SplitHeading. Returns end x."""
-    clip_id = f"rise{len(card.defs)}"
-    top = base - DISPLAY.cap * size - 6
-    total = sum(DISPLAY.width(w, size) for w, _ in words) + DISPLAY.width(" ", size) * (len(words) - 1)
-    card.defs.append(f'<clipPath id="{clip_id}"><rect x="{x - 4}" y="{top:.1f}" '
-                     f'width="{total + 8:.1f}" height="{base - top + 6:.1f}"/></clipPath>')
-    card.keyframes(f"@keyframes {clip_id}{{from{{transform:translateY({size:.0f}px)}}}}")
-    spans = []
-    for i, (word, fill) in enumerate(words):
-        spans.append(card.text(x, base, word, "fd", size, fill, attrs=card.mv(clip_id, offset + i * step, 1.0)))
-        x += DISPLAY.width(word + " ", size)
-    card.add(f'<g clip-path="url(#{clip_id})">{"".join(spans)}</g>')
-    return x
-
-
-def blink(card: Card, rect: str, offset: float) -> str:
-    """A rect that blinks via SMIL. Reduced motion and STATIC show it solid instead."""
-    if STATIC:
-        return rect
-    smil = rect.replace("/>", '><animate attributeName="opacity" values="1;0" calcMode="discrete" '
-                              'dur="1.1s" repeatCount="indefinite"/></rect>')
-    return f'<g{card.mv("fade", offset, 0.2, "linear")}><g class="smil">{smil}</g><g class="still">{rect}</g></g>'
 
 
 # ── Contribution data ────────────────────────────────────────────────────────
@@ -403,15 +120,6 @@ def stars(card: Card, avoid: tuple[float, float, float, float] | None) -> None:
     card.add(f'<g{card.mv("fade", 0.1, 2.0, "ease-out")}>{"".join(dots)}</g>')
 
 
-def portrait(card: Card, x: float, y: float, w: float, h: float, image: Path) -> None:
-    data = base64.b64encode(image.read_bytes()).decode("ascii")
-    card.defs.append(f'<clipPath id="pc"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/></clipPath>')
-    card.add(f'<g{card.mv("up", 0.25, 1.2)}>'
-             f'<image href="data:image/jpeg;base64,{data}" x="{x}" y="{y}" width="{w}" height="{h}" '
-             f'preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>'
-             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="none" stroke="{LINE}"/></g>')
-
-
 def status_line(card: Card, x: float, base: float, offset: float) -> None:
     cx, cy = x + 4, base - 4.5
     ring = "" if STATIC else (
@@ -420,40 +128,30 @@ def status_line(card: Card, x: float, base: float, offset: float) -> None:
         f'<animate attributeName="opacity" values=".55;0" dur="2.4s" begin="{card.at(offset + 0.4)}s" repeatCount="indefinite"/>'
         f"</circle></g>")
     card.add(f'<g{card.mv("up", offset)}>{ring}<circle cx="{cx}" cy="{cy}" r="4" fill="{AMBER}"/>'
-             f'{card.text(x + 18, base, PROFILE["status"], "fb", 15, MUTED)}</g>')
+             f'{card.text(x + 18, base, STATUS, "fb", 15, MUTED)}</g>')
 
 
 def hero() -> Card:
-    name = PROFILE["name"]
-    line = " ".join(text for text, _ in PROFILE["line"])
-    card = Card("hero", WIDE, 340, f"{name}. {PROFILE['label']}. {line} {PROFILE['status']}.")
-    image = PROFILE["portrait"]
-    has_portrait = bool(image) and Path(image).is_file()
-    pw, ph = 208, 260
-    px, py = WIDE - PAD - pw, (card.height - ph) / 2
-    text_right = px - 44 if has_portrait else WIDE - PAD
-
+    """The portfolio's opening screen: headline on the left, the cache ring on the right."""
+    headline = " ".join(text for text, _ in HEADLINE)
+    card = Card("hero", WIDE, 424, f"{NAME}, {ROLE}. {headline} {STATUS}. Beside it, a consistent-hash ring "
+                "of three cache nodes: when one goes down, only its keys move.")
+    ring = Square(WIDE - 30 - 372, 12, 372)
+    room = ring.x + 6 - PAD
     card.frame()
-    stars(card, (px, py, px + pw, py + ph) if has_portrait else None)
-    if has_portrait:
-        portrait(card, px, py, pw, ph, Path(image))
+    stars(card, (ring.x, ring.y, ring.x + ring.side, ring.y + ring.side))
+    draw_ring(card, ring)
 
-    size = DISPLAY.fit(name.upper(), 124, text_right - PAD)
-    block = 12 + 22 + DISPLAY.cap * size + 54 + 48   # label, gap, name, line, status
+    size = min(DISPLAY.fit(text.upper(), 84, room) for text, _ in HEADLINE)
+    step = size * 0.89
+    cap = DISPLAY.cap * size
+    block = 10 + 26 + cap + step * (len(HEADLINE) - 1) + 46
     label_y = (card.height - block) / 2 + 10
-    name_y = label_y + 22 + DISPLAY.cap * size
-    line_y, status_y = name_y + 54, name_y + 102
-
-    card.add(card.label(PAD, label_y, PROFILE["label"], size=12, attrs=card.mv("up", 0.05)))
-    rise_words(card, [(w, BONE) for w in name.upper().split()], PAD, name_y, size, 0.15, 0.08)
-
-    x, i = PAD, 0
-    for text, fill in PROFILE["line"]:
-        for word in text.split():
-            card.add(card.text(x, line_y, word, "fb", 23, fill, attrs=card.mv("up", 0.55 + i * 0.05)))
-            x += BODY.width(word + " ", 23)
-            i += 1
-    status_line(card, PAD, status_y, 0.95)
+    card.add(card.label(PAD, label_y, f"{NAME} — {ROLE}", size=12, attrs=card.mv("up", 0.05)))
+    for i, (text, fill) in enumerate(HEADLINE):
+        rise_words(card, [(word, fill) for word in text.upper().split()], PAD, label_y + 26 + cap + i * step, size,
+                   0.15 + i * 0.1)
+    status_line(card, PAD, label_y + block - 10, 0.95)
     return card
 
 
@@ -469,7 +167,7 @@ def arrow(card: Card, x: float, y: float, s: float, offset: float) -> str:
 
 def tile(link: Link, number: int) -> Card:
     width = round(WIDE * 0.325)
-    card = Card(f"link-{link.slug}", width, 128, f"{link.title}: {link.value}")
+    card = Card(f"link-{link.slug}", width, 128, f"{link.title}: {link.value}", 0.43 + number * 0.12)
     card.frame()
     card.add(card.label(20, 32, f"{number:02d} / {link.kind}", size=11, attrs=card.mv("up", 0.1)))
     card.add(arrow(card, width - 34, 20, 13, 0.5))
@@ -539,7 +237,7 @@ def monthly(days: tuple[Day, ...]) -> Card:
            + f". Current streak {current} {plural(current, 'day')}, longest {longest}. "
            f"{active} active days in the last {len(days)}. Busiest day {long_date(busiest.day)}, "
            f"{busiest.count} contributions.")
-    card = Card("monthly", WIDE, 322, alt)
+    card = Card("monthly", WIDE, 322, alt, 1.05)
     card.frame()
     split = 604
     card.add(card.label(PAD, 54, "Contributions per month", size=12, attrs=card.mv("up", 0.05)))
@@ -617,7 +315,7 @@ def graph(total: int, days: tuple[Day, ...]) -> Card:
     span = f"{long_date(days[0].day)} — {long_date(days[-1].day)}"
     card = Card("graph", WIDE, bottom + 62,
                 f"Contribution graph, {span}: {total:,} contributions. "
-                f"Busiest day {long_date(busiest.day)} with {busiest.count}.")
+                f"Busiest day {long_date(busiest.day)} with {busiest.count}.", 1.7)
     card.frame()
     right = gx + grid_w
     card.add(card.label(gx, 46, "Contribution graph", size=12, attrs=card.mv("up", 0.05)))
@@ -643,9 +341,9 @@ def graph(total: int, days: tuple[Day, ...]) -> Card:
     return card
 
 
-# ── Featured repos ───────────────────────────────────────────────────────────
-TERM_W, TERM_SIZE, TERM_LINE = 300, 12, 24
-PILL_H, PILL_GAP = 26, 8
+# ── Projects: summary on the left, the portfolio's architecture view on the right ──
+PANEL_W, STAGE_NAME, STAGE_NOTE, NOTE_LINE = 344, 14, 12.5, 16
+PILL_H, PILL_GAP = 26, 6
 
 
 def wrap(face: Face, text: str, size: float, room: float) -> list[str]:
@@ -665,7 +363,7 @@ def pill_rows(tags: tuple[str, ...], room: float) -> list[list[tuple[str, float]
     rows: list[list[tuple[str, float]]] = [[]]
     used = 0.0
     for tag in tags:
-        w = MONO.width(tag, 11) + 22
+        w = MONO.width(tag, 11) + 18
         if rows[-1] and used + PILL_GAP + w > room:
             rows.append([])
             used = 0.0
@@ -682,102 +380,118 @@ def pills(card: Card, rows: list[list[tuple[str, float]]], x0: float, y0: float,
             card.add(f'<g{card.mv("up", offset + i * 0.05, 0.7)}>'
                      f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{PILL_H}" rx="{PILL_H / 2}" '
                      f'fill="none" stroke="{LINE}"/>'
-                     f'{card.text(x + 11, y + 17.5, tag, "fm", 11, MUTED)}</g>')
+                     f'{card.text(x + 9, y + 17.5, tag, "fm", 11, MUTED)}</g>')
             x += w + PILL_GAP
             i += 1
 
 
-def line_parts(line: str) -> list[tuple[str, str, str]]:
-    """(text, font, colour) runs for one terminal line. A leading ✓ is drawn, not set."""
-    if line.startswith("✓"):
-        return [("✓", "", MERGED), (line[1:], "fm", MERGED)]
-    if line[:2] in ("$ ", "? "):
-        return [(line[0], "fs", AMBER), (line[1:], "fm", BONE)]
-    return [(line, "fm", MUTED)]
+def stage_rows(project: Project) -> tuple[list[tuple[float, str, list[str]]], float]:
+    """Each stage as (y of its name, name, wrapped note), and the height they take."""
+    rows, y = [], 0.0
+    for name, note in project.stages:
+        lines = wrap(BODY, note, STAGE_NOTE, PANEL_W - 64)
+        rows.append((y, name, lines))
+        y += 40 + (len(lines) - 1) * NOTE_LINE
+    return rows, y
 
 
-def tick(x: float, base: float, w: float, colour: str) -> str:
-    """✓ as a path one mono cell wide: neither site font has the glyph."""
-    return (f'<path d="M{x + w * 0.12:.1f},{base - 4.5:.1f} L{x + w * 0.42:.1f},{base - 1.5:.1f} '
-            f'L{x + w * 0.9:.1f},{base - 9.5:.1f}" fill="none" stroke="{colour}" stroke-width="1.7" '
-            f'stroke-linecap="round" stroke-linejoin="round"/>')
+def architecture(card: Card, project: Project, x: float, y: float, h: float, offset: float) -> None:
+    rows, used = stage_rows(project)
+    top = y + 50 + (h - 50 - used) / 2
+    card.add(f'<g{card.mv("up", offset)}><rect x="{x}" y="{y}" width="{PANEL_W}" height="{h}" rx="10" '
+             f'fill="{SURFACE}" stroke="{LINE}"/>{card.label(x + 20, y + 27, "Architecture", size=10.5)}'
+             f'<line x1="{x}" y1="{y + 42.5}" x2="{x + PANEL_W}" y2="{y + 42.5}" stroke="{LINE}"/></g>')
+    cx, first, last = x + 25, top + 9, top + rows[-1][0] + 9
+    card.add(f'<line x1="{cx}" y1="{first}" x2="{cx}" y2="{last}" stroke="{AMBER}" stroke-opacity=".5" '
+             f'pathLength="1" stroke-dasharray="1"{card.mv("draw", offset + 0.4, 1.4)}/>')
+    for i, (dy, name, note) in enumerate(rows):
+        at = offset + 0.4 + i * 0.12
+        card.add(f'<circle class="a" cx="{cx}" cy="{top + dy + 9}" r="5" fill="{AMBER}" stroke="{SURFACE}" '
+                 f'stroke-width="2"{card.mv("pop", at, 0.6)}/>')
+        lines = "".join(card.text(x + 44, top + dy + 31 + k * NOTE_LINE, line, "fb", STAGE_NOTE, MUTED)
+                        for k, line in enumerate(note))
+        card.add(f'<g{card.mv("up", at)}>{card.text(x + 44, top + dy + 14, name, "fb", STAGE_NAME, BONE)}{lines}</g>')
+    if not STATIC:   # work moving through the system, for visitors who scroll down after the entrance
+        begin = card.at(offset + 2)
+        card.add(f'<g class="smil"><circle cx="{cx}" cy="{first}" r="2.5" fill="{BONE}" opacity="0">'
+                 f'<animate attributeName="cy" values="{first};{last};{last}" keyTimes="0;.7;1" begin="{begin}s" '
+                 f'dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" '
+                 f'keyTimes="0;.04;.66;.7;1" begin="{begin}s" dur="5s" repeatCount="indefinite"/></circle></g>')
 
 
-def typed_line(card: Card, line: str, x: float, base: float, begin: float, index: int) -> float:
-    """One terminal line typed out a character at a time with a SMIL clip. Returns its duration."""
-    runs, cx = [], x
-    for text, font, fill in line_parts(line):
-        if not font:
-            runs.append(tick(cx, base, MONO.width("M", TERM_SIZE), fill))
-            cx += MONO.width("M", TERM_SIZE)
-            continue
-        # SVG collapses a run's leading spaces, so step over them instead of setting them.
-        body = text.lstrip(" ")
-        cx += FACES[font].width(text[:len(text) - len(body)], TERM_SIZE)
-        runs.append(card.text(cx, base, body, font, TERM_SIZE, fill))
-        cx += FACES[font].width(body, TERM_SIZE)
-    if STATIC:
-        card.add("".join(runs))
-        return 0.0
-    step = MONO.width("M", TERM_SIZE)
-    dur = round(len(line) * 0.028, 3)
-    widths = ";".join(f"{k * step + 1:.1f}" for k in range(len(line) + 1))
-    clip = f"t{index}"
-    card.defs.append(f'<clipPath id="{clip}"><rect x="{x - 1}" y="{base - 13}" width="0" height="18">'
-                     f'<animate attributeName="width" values="{widths}" calcMode="discrete" '
-                     f'begin="{card.at(begin)}s" dur="{dur}s" fill="freeze"/></rect></clipPath>')
-    card.add(f'<g class="typed" style="clip-path:url(#{clip})">{"".join(runs)}</g>')
-    return dur
+def project_card(project: Project, number: int) -> Card:
+    panel_x = WIDE - 32 - PANEL_W
+    room = panel_x - 40 - PAD
+    name_size = DISPLAY.fit(project.title.upper(), 68, room)
+    summary = wrap(BODY, project.summary, 16, room)
+    rows = pill_rows(project.tags, room)
+    name_h = DISPLAY.cap * name_size
+    block = 10 + 24 + name_h + 38 + (len(summary) - 1) * 25 + 24 + len(rows) * (PILL_H + PILL_GAP) - PILL_GAP
+    panel_h = max(stage_rows(project)[1] + 74, block)
+    height = round(panel_h + 64)
 
-
-def terminal_height(repo: Repo) -> float:
-    return 44 + len(repo.preview) * TERM_LINE + 12
-
-
-def terminal(card: Card, repo: Repo, x: float, y: float, h: float, offset: float) -> None:
-    card.add(f'<g{card.mv("up", offset)}><rect x="{x}" y="{y}" width="{TERM_W}" height="{h}" rx="10" '
-             f'fill="{SURFACE}" stroke="{LINE}"/>'
-             f'<line x1="{x}" y1="{y + 34.5}" x2="{x + TERM_W}" y2="{y + 34.5}" stroke="{LINE}"/>'
-             f'{card.label(x + 16, y + 22, repo.shell, size=10.5)}'
-             + "".join(f'<circle cx="{x + TERM_W - 18 - k * 13}" cy="{y + 17.5}" r="3.5" fill="{LINE}"/>'
-                       for k in range(3))
-             + "</g>")
-    begin = offset + 0.45
-    tx = x + 16
-    for i, line in enumerate(repo.preview):
-        base = y + 44 + (i + 1) * TERM_LINE - 6
-        begin += typed_line(card, line, tx, base, begin, i) + 0.14
-    last = repo.preview[-1]
-    cursor_x = tx + len(last) * MONO.width("M", TERM_SIZE) + 4   # monospace: one cell per character
-    cursor_y = y + 44 + len(repo.preview) * TERM_LINE - 17
-    card.add(blink(card, f'<rect x="{cursor_x:.1f}" y="{cursor_y:.1f}" width="7" height="14" fill="{AMBER}"/>',
-                   begin))
-
-
-def repo_card(repo: Repo, index: int) -> Card:
-    term_x = WIDE - PAD - TERM_W
-    room = term_x - 44 - PAD
-    name_size = DISPLAY.fit(repo.name.upper(), 64, room)
-    name_y = 58 + 20 + DISPLAY.cap * name_size
-    summary = wrap(BODY, repo.summary, 15.5, room)
-    summary_y = name_y + 38
-    rows = pill_rows(repo.tags, room)
-    tags_y = summary_y + (len(summary) - 1) * 24 + 22
-    left_bottom = tags_y + len(rows) * (PILL_H + PILL_GAP) - PILL_GAP
-    term_y = 44
-    # The terminal runs as deep as the text column, so the two columns end together.
-    term_h = max(terminal_height(repo), left_bottom - term_y)
-    height = round(term_y + term_h + 44)
-
-    card = Card(f"repo-{repo.slug}", WIDE, height, f"{repo.name} — {repo.kicker}. {repo.summary} "
-                f"Built with {', '.join(repo.tags)}. " + " · ".join(repo.preview))
+    card = Card(f"repo-{project.slug}", WIDE, height, f"{project.title}. {project.summary} "
+                f"Built with {', '.join(project.tags)}. Architecture: "
+                + "; ".join(f"{name}, {note}" for name, note in project.stages) + ".")
     card.frame()
-    card.add(card.label(PAD, 58, f"{index:02d} / {repo.kicker}", size=11.5, attrs=card.mv("up", 0.05)))
-    rise_words(card, [(repo.name.upper(), BONE)], PAD, name_y, name_size, 0.12)
+    label_y = (height - block) / 2 + 10
+    name_y = label_y + 24 + name_h
+    summary_y = name_y + 38
+    card.add(card.label(PAD, label_y, f"{number:02d} / {project.kicker}", size=11.5, attrs=card.mv("up", 0.05)))
+    rise_words(card, [(word, BONE) for word in project.title.upper().split()], PAD, name_y, name_size, 0.12)
     for i, text in enumerate(summary):
-        card.add(card.text(PAD, summary_y + i * 24, text, "fb", 15.5, BONE, attrs=card.mv("up", 0.35 + i * 0.07)))
-    pills(card, rows, PAD, tags_y, 0.4 + len(summary) * 0.07)
-    terminal(card, repo, term_x, term_y, term_h, 0.3)
+        card.add(card.text(PAD, summary_y + i * 25, text, "fb", 16, BONE, attrs=card.mv("up", 0.35 + i * 0.07)))
+    pills(card, rows, PAD, summary_y + (len(summary) - 1) * 25 + 24, 0.4 + len(summary) * 0.07)
+    architecture(card, project, panel_x, 32, panel_h, 0.3)
+    return card
+
+
+# ── Built from scratch: two across, each an <img> at 49% of the README column ─
+def build_tile(build: Build, number: int) -> Card:
+    width = round(WIDE * 0.49)
+    card = Card(f"build-{build.slug}", width, 146, f"{build.title}: {build.note}. {build.language}.",
+                number * 0.08)
+    card.frame()
+    card.add(card.label(26, 38, build.language, size=12, fill=AMBER, attrs=card.mv("up", 0.1)))
+    card.add(arrow(card, width - 42, 25, 14, 0.5))
+    size = DISPLAY.fit(build.title.upper(), 44, width - 52)
+    rise_words(card, [(word, BONE) for word in build.title.upper().split()], 26, 90, size, 0.15)
+    card.add(card.text(26, 119, build.note, "fb", 16, MUTED, attrs=card.mv("up", 0.35)))
+    return card
+
+
+# ── Skills, each with where it was used ──────────────────────────────────────
+SKILL_ROW = 33
+
+
+def skill_group(card: Card, name: str, skills: tuple[tuple[str, str], ...], x: float, y: float, w: float,
+                offset: float) -> None:
+    card.add(card.label(x, y, name, size=12, attrs=card.mv("up", offset)))
+    card.add(f'<line x1="{x}" y1="{y + 14.5}" x2="{x + w}" y2="{y + 14.5}" stroke="{LINE}"{card.mv("fade", offset)}/>')
+    for i, (skill, used_in) in enumerate(skills):
+        base = y + 14 + (i + 1) * SKILL_ROW
+        card.add(f'<g{card.mv("up", offset + 0.08 + i * 0.05)}>{card.text(x, base - 11, skill, "fb", 16, BONE)}'
+                 f'{card.text(x + w, base - 11, used_in, "fm", 11.5, MUTED, anchor="end")}'
+                 f'<line x1="{x}" y1="{base + 0.5}" x2="{x + w}" y2="{base + 0.5}" stroke="{LINE}"/></g>')
+
+
+def skills_card() -> Card:
+    gap = 56
+    w = (WIDE - 2 * PAD - gap) / 2
+    pairs = [SKILLS[i:i + 2] for i in range(0, len(SKILLS), 2)]
+    heights = [14 + max(len(skills) for _, skills in pair) * SKILL_ROW for pair in pairs]
+    top = 168
+    height = round(top + sum(heights) + 50 * (len(pairs) - 1) + PAD)
+    card = Card("skills", WIDE, height, "Skills, and where each was used. " + " ".join(
+        f"{name}: " + "; ".join(f"{skill} ({used_in})" for skill, used_in in skills) + "." for name, skills in SKILLS))
+    card.frame()
+    card.add(card.label(PAD, 58, "What I use, and where", size=12, attrs=card.mv("up", 0.05)))
+    rise_words(card, [("SKILLS,", BONE), ("IN", DIM), ("USE", DIM)], PAD, 122, 64, 0.12)
+    y = top
+    for r, pair in enumerate(pairs):
+        for c, (name, skills) in enumerate(pair):
+            skill_group(card, name, skills, PAD + c * (w + gap), y, w, 0.3 + r * 0.25 + c * 0.1)
+        y += heights[r] + 50
     return card
 
 
@@ -788,7 +502,9 @@ def preview_html(cards: dict[str, Card]) -> str:
         return f'<img src="{slug}.svg" width="{width}" alt="{esc(cards[slug].alt)}">'
 
     tiles = " ".join(img(f"link-{link.slug}", "32.5%") for link in LINKS)
-    repos = "\n".join(f"<p>{img(f'repo-{repo.slug}')}</p>" for repo in REPOS)
+    projects = "\n".join(f"<p>{img(f'repo-{project.slug}')}</p>" for project in PROJECTS)
+    build_rows = "\n".join("<p>" + " ".join(img(f"build-{build.slug}", "49%") for build in BUILDS[i:i + 2]) + "</p>"
+                           for i in range(0, len(BUILDS), 2))
     mode = "final frame (STATIC=1)" if STATIC else "animated — reload to replay"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -805,20 +521,24 @@ h2{{color:#e6edf3;font-size:20px;border-bottom:1px solid #30363d;padding-bottom:
 <p>{img("monthly")}</p>
 <p>{img("graph")}</p>
 <h2>Build Spotlight</h2>
-{repos}
+{projects}
+<h2>Built from scratch</h2>
+{build_rows}
+<p>{img("skills")}</p>
 </main></body></html>
 """
 
 
-def build() -> dict[str, Card]:
+def build_all() -> dict[str, Card]:
     total, days = load_days(DATA_FILE)
-    cards = [hero(), *(tile(link, i + 1) for i, link in enumerate(LINKS)),
-             monthly(days), graph(total, days), *(repo_card(repo, i + 1) for i, repo in enumerate(REPOS))]
+    cards = [hero(), *(tile(link, i) for i, link in enumerate(LINKS, 1)), monthly(days), graph(total, days),
+             *(project_card(project, i) for i, project in enumerate(PROJECTS, 1)),
+             *(build_tile(build, i) for i, build in enumerate(BUILDS)), skills_card()]
     return {card.slug: card for card in cards}
 
 
 def main() -> None:
-    cards = build()
+    cards = build_all()
     OUT.mkdir(exist_ok=True)
     for slug, card in cards.items():
         svg = card.render()
