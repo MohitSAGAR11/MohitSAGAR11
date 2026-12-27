@@ -87,8 +87,8 @@ PROJECTS = (
          ("Hash ring", "450 points pick the cache node"),
          ("Redis", "returns a hit, kept for five minutes"),
          ("PostgreSQL", "answers a miss and refills the cache"),
-         ("Kafka", "queues every search"),
-         ("Batch writer", "one upsert per 100 queries or 10 seconds")),
+         ("Kafka", "keeps every search until it is saved"),
+         ("Batch writer", "8.6x faster than one insert per search")),
     ),
 )
 
