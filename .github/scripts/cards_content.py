@@ -41,16 +41,17 @@ class Project:
 
 PROJECTS = (
     Project(
-        "notebook-lm", "Notebook LM", "Answers with their sources",
-        "Ask a document questions and check every answer. Each reply lists the passages it used, "
-        "and each passage opens in full.",
-        ("Node.js", "Express", "Pinecone", "MiniLM", "OpenRouter", "React"),
-        (("Upload", "PDF text extracted page by page"),
-         ("Chunk and embed", "MiniLM runs locally, 384 dimensions"),
-         ("Pinecone", "one namespace per document"),
-         ("Search three ways", "the question plus two rephrasings"),
-         ("Rerank", "one model call scores every candidate"),
-         ("Answer", "temperature 0.1, only from those passages")),
+        "notebook-lm", "Notebook LM", "Company search that respects permissions",
+        "Ask a company's documents and get answers with their sources, only from files you may open. "
+        "The same question gives HR the salary bands and tells the intern there is no answer. "
+        "Or ask about your own file, without an account.",
+        ("Node.js", "Express", "PostgreSQL", "pgvector", "Transformers.js", "React"),
+        (("Sources", "Google Drive, Slack threads, uploaded files"),
+         ("Passages", "split at headings, embedded on the server"),
+         ("PostgreSQL", "text, vectors and who may open each file"),
+         ("Search", "by meaning and by words, inside your permissions"),
+         ("Rerank", "a small local model, off on the free server"),
+         ("Answer", "one model call, with the source of every claim")),
     ),
     Project(
         "prism", "PRism", "Code review that argues with itself",
@@ -110,12 +111,12 @@ BUILDS = (
 SKILLS = (
     ("Backend", (
         ("Node.js", "RecruitAI, PRism"), ("Express", "Notebook LM, RecruitAI"),
-        ("PostgreSQL", "RecruitAI, Typeahead"), ("Redis", "Typeahead"), ("Kafka", "Typeahead"),
+        ("PostgreSQL", "Notebook LM, RecruitAI, Typeahead"), ("Redis", "Typeahead"), ("Kafka", "Typeahead"),
         ("MongoDB", "PRism"), ("Server-Sent Events", "RecruitAI"))),
     ("AI", (
-        ("RAG", "Notebook LM"), ("Embeddings", "Notebook LM"), ("Pinecone", "Notebook LM"),
+        ("RAG", "Notebook LM"), ("Embeddings", "Notebook LM"), ("pgvector", "Notebook LM"),
         ("Model cross-checks", "PRism"), ("Structured output", "PRism"),
-        ("Model fallback", "RecruitAI"), ("Tool-calling agents", "CodeFang"))),
+        ("Model fallback", "Notebook LM, RecruitAI"), ("Tool-calling agents", "CodeFang"))),
     ("Infrastructure", (
         ("Docker", "Typeahead, PRism"), ("Nginx", "Typeahead"), ("GitHub Actions", "PRism"),
         ("Vitest", "PRism"), ("Firebase", "Xperience Gaming"))),

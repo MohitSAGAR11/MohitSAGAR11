@@ -27,7 +27,7 @@
 ## Build Spotlight
 
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/Notebook-LM"><img width="100%" alt="Notebook LM. Ask a document questions and check every answer. Each reply lists the passages it used, and each passage opens in full. Built with Node.js, Express, Pinecone, MiniLM, OpenRouter, React. Architecture: Upload, PDF text extracted page by page; Chunk and embed, MiniLM runs locally, 384 dimensions; Pinecone, one namespace per document; Search three ways, the question plus two rephrasings; Rerank, one model call scores every candidate; Answer, temperature 0.1, only from those passages." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-notebook-lm.svg?v=4"></a><br>
+  <a href="https://github.com/MohitSAGAR11/Notebook-LM"><img width="100%" alt="Notebook LM. Ask a company's documents and get answers with their sources, only from files you may open. The same question gives HR the salary bands and tells the intern there is no answer. Or ask about your own file, without an account. Built with Node.js, Express, PostgreSQL, pgvector, Transformers.js, React. Architecture: Sources, Google Drive, Slack threads, uploaded files; Passages, split at headings, embedded on the server; PostgreSQL, text, vectors and who may open each file; Search, by meaning and by words, inside your permissions; Rerank, a small local model, off on the free server; Answer, one model call, with the source of every claim." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-notebook-lm.svg?v=5"></a><br>
   <sub><a href="https://rag-notebook-lm.netlify.app/">Live demo ↗</a> &nbsp;·&nbsp; <a href="https://mohitsagar11.github.io/#notebooklm">Watch it work ↗</a></sub>
 </p>
 
@@ -62,7 +62,7 @@
 <br>
 
 <p align="center">
-  <a href="https://mohitsagar11.github.io/#skills"><img width="100%" alt="Skills, and where each was used. Backend: Node.js (RecruitAI, PRism); Express (Notebook LM, RecruitAI); PostgreSQL (RecruitAI, Typeahead); Redis (Typeahead); Kafka (Typeahead); MongoDB (PRism); Server-Sent Events (RecruitAI). AI: RAG (Notebook LM); Embeddings (Notebook LM); Pinecone (Notebook LM); Model cross-checks (PRism); Structured output (PRism); Model fallback (RecruitAI); Tool-calling agents (CodeFang). Infrastructure: Docker (Typeahead, PRism); Nginx (Typeahead); GitHub Actions (PRism); Vitest (PRism); Firebase (Xperience Gaming). Languages: TypeScript (PRism, Typeahead); JavaScript (Notebook LM, RecruitAI); SQL (Typeahead); Python (HNSW); Go (HTTP server); Java (Rate limiter)." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/skills.svg?v=4"></a>
+  <a href="https://mohitsagar11.github.io/#skills"><img width="100%" alt="Skills, and where each was used. Backend: Node.js (RecruitAI, PRism); Express (Notebook LM, RecruitAI); PostgreSQL (Notebook LM, RecruitAI, Typeahead); Redis (Typeahead); Kafka (Typeahead); MongoDB (PRism); Server-Sent Events (RecruitAI). AI: RAG (Notebook LM); Embeddings (Notebook LM); pgvector (Notebook LM); Model cross-checks (PRism); Structured output (PRism); Model fallback (Notebook LM, RecruitAI); Tool-calling agents (CodeFang). Infrastructure: Docker (Typeahead, PRism); Nginx (Typeahead); GitHub Actions (PRism); Vitest (PRism); Firebase (Xperience Gaming). Languages: TypeScript (PRism, Typeahead); JavaScript (Notebook LM, RecruitAI); SQL (Typeahead); Python (HNSW); Go (HTTP server); Java (Rate limiter)." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/skills.svg?v=5"></a>
 </p>
 
 <br>
