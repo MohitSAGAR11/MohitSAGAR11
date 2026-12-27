@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/typeahead-system"><img width="100%" alt="Search Typeahead. Suggestions on every keystroke from a distributed cache, with writes queued and batched. It is the system losing a node at the top of this page. Built with TypeScript, Redis, Kafka, PostgreSQL, Nginx, Docker. Architecture: Nginx, sends reads and writes to separate services; Hash ring, 450 points pick the cache node; Redis, returns a hit, kept for five minutes; PostgreSQL, answers a miss and refills the cache; Kafka, keeps every search until it is saved; Batch writer, 8.6x faster than one insert per search." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-typeahead.svg?v=5"></a><br>
+  <a href="https://github.com/MohitSAGAR11/typeahead-system"><img width="100%" alt="Search Typeahead. Suggestions as you type from a distributed cache, with searches queued and saved in batches. Its new 3D page follows one key through the whole system. It is the system losing a node at the top of this page. Built with TypeScript, Redis, Kafka, PostgreSQL, Nginx, Docker, Three.js. Architecture: Nginx, sends reads and writes to separate services; Hash ring, 450 points pick the cache node; Redis, returns a hit, kept for five minutes; PostgreSQL, answers a miss and refills the cache; Kafka, queues every search; Batch writer, one upsert per 100 queries or 10 seconds." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-typeahead.svg?v=5"></a><br>
   <sub><a href="https://mohitsagar11.github.io/#typeahead">Watch it work ↗</a></sub>
 </p>
 
