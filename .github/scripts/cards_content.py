@@ -79,9 +79,9 @@ PROJECTS = (
     ),
     Project(
         "typeahead", "Search Typeahead", "Distributed cache",
-        "Suggestions on every keystroke from a distributed cache, with writes queued and batched. "
-        "It is the system losing a node at the top of this page.",
-        ("TypeScript", "Redis", "Kafka", "PostgreSQL", "Nginx", "Docker"),
+        "Suggestions as you type from a distributed cache, with searches queued and saved in batches. Its new 3D page "
+        "follows one key through the whole system. It is the system losing a node at the top of this page.",
+        ("TypeScript", "Redis", "Kafka", "PostgreSQL", "Nginx", "Docker", "Three.js"),
         (("Nginx", "sends reads and writes to separate services"),
          ("Hash ring", "450 points pick the cache node"),
          ("Redis", "returns a hit, kept for five minutes"),
