@@ -48,7 +48,7 @@ PROJECTS = (
         ("Node.js", "Express", "PostgreSQL", "pgvector", "Transformers.js", "React"),
         (("Sources", "Google Drive, Slack threads, uploaded files"),
          ("Passages", "split at headings, embedded on the server"),
-         ("PostgreSQL", "text, vectors and who may open each file"),
+         ("PostgreSQL", "text, vectors and who may open each file; 4 round trips a question, down from 10"),
          ("Search", "by meaning and by words, inside your permissions"),
          ("Rerank", "a small local model, off on the free server"),
          ("Answer", "one model call, with the source of every claim")),
@@ -56,10 +56,11 @@ PROJECTS = (
     Project(
         "prism", "PRism", "Code review that argues with itself",
         "An AI code reviewer that argues with itself. One model proposes defects, a second tries to "
-        "refute each one, and only the survivors are posted. Pull request code is never executed.",
+        "refute each one, and only the survivors are posted. A later push by the team reviews only what changed. "
+        "Pull request code is never executed.",
         ("TypeScript", "GitHub App", "Hono", "MongoDB", "Zod", "Vitest"),
         (("Trigger", "GitHub App, GitHub Action or CLI"),
-         ("Diff", "read as untrusted text, never run"),
+         ("Diff", "untrusted text, never run; skips reviewed files"),
          ("Model one", "proposes defects, each with a failing input"),
          ("Model two", "tries to refute every one"),
          ("Filters", "severity, confidence, already posted"),
@@ -86,8 +87,8 @@ PROJECTS = (
          ("Hash ring", "450 points pick the cache node"),
          ("Redis", "returns a hit, kept for five minutes"),
          ("PostgreSQL", "answers a miss and refills the cache"),
-         ("Kafka", "queues every search"),
-         ("Batch writer", "one upsert per 100 queries or 10 seconds")),
+         ("Kafka", "keeps every search until it is saved"),
+         ("Batch writer", "8.6x faster than one insert per search")),
     ),
 )
 
@@ -102,9 +103,9 @@ class Build:
 
 BUILDS = (
     Build("http", "HTTP/1.1 server", "from raw TCP, without net/http", "Go"),
-    Build("hnsw", "HNSW", "worked out from first principles", "Python"),
-    Build("cache", "Distributed cache", "thread-safe, with pluggable parts", "Java"),
-    Build("limiter", "Rate limiter", "a proxy with swappable algorithms", "Java"),
+    Build("hnsw", "HNSW", "from first principles, index built 62x faster", "Python"),
+    Build("cache", "Distributed cache", "thread-safe, 20x faster hits than version one", "Java"),
+    Build("limiter", "Rate limiter", "swappable algorithms, safe in parallel", "Java"),
 )
 
 # Group → (skill, where it was used).

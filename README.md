@@ -27,12 +27,12 @@
 ## Build Spotlight
 
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/Notebook-LM"><img width="100%" alt="Notebook LM. Ask a company's documents and get answers with their sources, only from files you may open. The same question gives HR the salary bands and tells the intern there is no answer. Or ask about your own file, without an account. Built with Node.js, Express, PostgreSQL, pgvector, Transformers.js, React. Architecture: Sources, Google Drive, Slack threads, uploaded files; Passages, split at headings, embedded on the server; PostgreSQL, text, vectors and who may open each file; Search, by meaning and by words, inside your permissions; Rerank, a small local model, off on the free server; Answer, one model call, with the source of every claim." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-notebook-lm.svg?v=5"></a><br>
+  <a href="https://github.com/MohitSAGAR11/Notebook-LM"><img width="100%" alt="Notebook LM. Ask a company's documents and get answers with their sources, only from files you may open. The same question gives HR the salary bands and tells the intern there is no answer. Or ask about your own file, without an account. Built with Node.js, Express, PostgreSQL, pgvector, Transformers.js, React. Architecture: Sources, Google Drive, Slack threads, uploaded files; Passages, split at headings, embedded on the server; PostgreSQL, text, vectors and who may open each file; 4 round trips a question, down from 10; Search, by meaning and by words, inside your permissions; Rerank, a small local model, off on the free server; Answer, one model call, with the source of every claim." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-notebook-lm.svg?v=6"></a><br>
   <sub><a href="https://rag-notebook-lm.netlify.app/">Live demo ↗</a> &nbsp;·&nbsp; <a href="https://mohitsagar11.github.io/#notebooklm">Watch it work ↗</a></sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/PRism"><img width="100%" alt="PRism. An AI code reviewer that argues with itself. One model proposes defects, a second tries to refute each one, and only the survivors are posted. Pull request code is never executed. Built with TypeScript, GitHub App, Hono, MongoDB, Zod, Vitest. Architecture: Trigger, GitHub App, GitHub Action or CLI; Diff, read as untrusted text, never run; Model one, proposes defects, each with a failing input; Model two, tries to refute every one; Filters, severity, confidence, already posted; Comment, inline on the line, or in the summary." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-prism.svg?v=4"></a><br>
+  <a href="https://github.com/MohitSAGAR11/PRism"><img width="100%" alt="PRism. An AI code reviewer that argues with itself. One model proposes defects, a second tries to refute each one, and only the survivors are posted. A later push by the team reviews only what changed. Pull request code is never executed. Built with TypeScript, GitHub App, Hono, MongoDB, Zod, Vitest. Architecture: Trigger, GitHub App, GitHub Action or CLI; Diff, untrusted text, never run; skips reviewed files; Model one, proposes defects, each with a failing input; Model two, tries to refute every one; Filters, severity, confidence, already posted; Comment, inline on the line, or in the summary." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-prism.svg?v=5"></a><br>
   <sub><a href="https://prism-demo-0cud.onrender.com">Live demo ↗</a> &nbsp;·&nbsp; <a href="https://mohitsagar11.github.io/#prism">Watch it work ↗</a></sub>
 </p>
 
@@ -42,7 +42,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/typeahead-system"><img width="100%" alt="Search Typeahead. Suggestions on every keystroke from a distributed cache, with writes queued and batched. It is the system losing a node at the top of this page. Built with TypeScript, Redis, Kafka, PostgreSQL, Nginx, Docker. Architecture: Nginx, sends reads and writes to separate services; Hash ring, 450 points pick the cache node; Redis, returns a hit, kept for five minutes; PostgreSQL, answers a miss and refills the cache; Kafka, queues every search; Batch writer, one upsert per 100 queries or 10 seconds." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-typeahead.svg?v=4"></a><br>
+  <a href="https://github.com/MohitSAGAR11/typeahead-system"><img width="100%" alt="Search Typeahead. Suggestions on every keystroke from a distributed cache, with writes queued and batched. It is the system losing a node at the top of this page. Built with TypeScript, Redis, Kafka, PostgreSQL, Nginx, Docker. Architecture: Nginx, sends reads and writes to separate services; Hash ring, 450 points pick the cache node; Redis, returns a hit, kept for five minutes; PostgreSQL, answers a miss and refills the cache; Kafka, keeps every search until it is saved; Batch writer, 8.6x faster than one insert per search." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/repo-typeahead.svg?v=5"></a><br>
   <sub><a href="https://mohitsagar11.github.io/#typeahead">Watch it work ↗</a></sub>
 </p>
 
@@ -52,11 +52,11 @@
 
 <p align="center">
   <a href="https://github.com/MohitSAGAR11/http11-calculator"><img width="49%" alt="HTTP/1.1 server: from raw TCP, without net/http. Go." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/build-http.svg?v=4"></a>
-  <a href="https://github.com/MohitSAGAR11/Hierarchical-Navigable-Small-World-HSNW-"><img width="49%" alt="HNSW: worked out from first principles. Python." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/build-hnsw.svg?v=4"></a>
+  <a href="https://github.com/MohitSAGAR11/Hierarchical-Navigable-Small-World-HSNW-"><img width="49%" alt="HNSW: from first principles, index built 62x faster. Python." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/build-hnsw.svg?v=5"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/MohitSAGAR11/Distributed_Cache"><img width="49%" alt="Distributed cache: thread-safe, with pluggable parts. Java." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/build-cache.svg?v=4"></a>
-  <a href="https://github.com/MohitSAGAR11/Rate_Limiter"><img width="49%" alt="Rate limiter: a proxy with swappable algorithms. Java." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/build-limiter.svg?v=4"></a>
+  <a href="https://github.com/MohitSAGAR11/Distributed_Cache"><img width="49%" alt="Distributed cache: thread-safe, 20x faster hits than version one. Java." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/build-cache.svg?v=5"></a>
+  <a href="https://github.com/MohitSAGAR11/Rate_Limiter"><img width="49%" alt="Rate limiter: swappable algorithms, safe in parallel. Java." src="https://raw.githubusercontent.com/MohitSAGAR11/MohitSAGAR11/main/cards/build-limiter.svg?v=5"></a>
 </p>
 
 <br>
