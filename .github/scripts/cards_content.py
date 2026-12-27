@@ -42,12 +42,12 @@ class Project:
 PROJECTS = (
     Project(
         "notebook-lm", "Notebook LM", "Company search that respects permissions",
-        "Ask a company's documents and get answers with their sources, only from files you may open. "
-        "The same question gives HR the salary bands and tells the intern there is no answer. "
-        "Or ask about your own file, without an account.",
+        "Ask a 600-page book or your company's files, and get answers with their sources. "
+        "Files up to 2 GB are read in your browser, without an account. "
+        "At work it only uses what the asker may open: HR gets the salary bands, the intern gets no answer.",
         ("Node.js", "Express", "PostgreSQL", "pgvector", "Transformers.js", "React"),
-        (("Sources", "Google Drive, Slack threads, uploaded files"),
-         ("Passages", "split at headings, embedded on the server"),
+        (("Sources", "Google Drive, Slack threads, or your own file up to 2 GB"),
+         ("Passages", "read, cut and embedded in your browser; synced files on the server"),
          ("PostgreSQL", "text, vectors and who may open each file; 4 round trips a question, down from 10"),
          ("Search", "by meaning and by words, inside your permissions"),
          ("Rerank", "a small local model, off on the free server"),
